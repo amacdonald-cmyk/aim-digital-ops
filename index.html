@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AIM — Digital Revenue Operations</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --text: #111;
+    --text-secondary: #555;
+    --text-muted: #999;
+    --border: #e0e0e0;
+    --border-light: #f0f0f0;
+    --bg: #fff;
+    --bg-subtle: #fafafa;
+  }
+
+  body {
+    font-family: 'Inter', -apple-system, sans-serif;
+    font-size: 13px;
+    line-height: 1.5;
+    color: var(--text);
+    background: var(--bg);
+    padding: 0 0 80px;
+  }
+
+  .top-bar {
+    border-bottom: 2px solid var(--text);
+    padding: 20px 48px;
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+  }
+
+  .site-title {
+    font-size: 13px;
+    font-weight: 600;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+  }
+
+  .site-meta {
+    font-size: 12px;
+    color: var(--text-muted);
+  }
+
+  .hero {
+    padding: 48px 48px 36px;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .hero h1 {
+    font-size: 28px;
+    font-weight: 600;
+    letter-spacing: -0.02em;
+    line-height: 1.2;
+    margin-bottom: 6px;
+  }
+
+  .hero-sub {
+    font-size: 13px;
+    color: var(--text-muted);
+  }
+
+  .section-label {
+    padding: 28px 48px 16px;
+    font-size: 10px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    color: var(--text-muted);
+  }
+
+  .page-list {
+    margin: 0 48px;
+    border-top: 2px solid var(--text);
+  }
+
+  .page-item {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 24px;
+    padding: 20px 0;
+    border-bottom: 1px solid var(--border-light);
+    text-decoration: none;
+    color: inherit;
+    transition: background 0.1s;
+  }
+
+  .page-item:hover .page-title {
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+
+  .page-left {
+    display: flex;
+    align-items: baseline;
+    gap: 16px;
+    min-width: 0;
+  }
+
+  .page-num {
+    font-size: 11px;
+    color: var(--text-muted);
+    flex-shrink: 0;
+    width: 20px;
+  }
+
+  .page-title {
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--text);
+    white-space: nowrap;
+  }
+
+  .page-desc {
+    font-size: 12px;
+    color: var(--text-muted);
+    margin-left: 4px;
+  }
+
+  .page-meta {
+    font-size: 11px;
+    color: var(--text-muted);
+    flex-shrink: 0;
+    white-space: nowrap;
+  }
+
+  .footer {
+    margin: 40px 48px 0;
+    padding-top: 18px;
+    border-top: 1px solid var(--border);
+    display: flex;
+    justify-content: space-between;
+    font-size: 11px;
+    color: var(--text-muted);
+  }
+
+  @media (max-width: 860px) {
+    .top-bar, .hero, .section-label, .page-list, .footer { padding-left: 20px; padding-right: 20px; }
+    .page-list { margin: 0 20px; }
+    .page-desc { display: none; }
+  }
+</style>
+</head>
+<body>
+
+<div class="top-bar">
+  <span class="site-title">Active Interest Media</span>
+  <span class="site-meta">Internal use only</span>
+</div>
+
+<div class="hero">
+  <h1>Digital Revenue Operations</h1>
+  <div class="hero-sub">Jan – Apr 2026 · Internal analysis &amp; reporting</div>
+</div>
+
+<div class="section-label">Reports</div>
+
+<div class="page-list">
+
+  <a class="page-item" href="AIM_Digital_Partners.html">
+    <div class="page-left">
+      <span class="page-num">01</span>
+      <span class="page-title">Digital Distribution Partners</span>
+      <span class="page-desc">— Platform overview, payment models, and partner breakdown</span>
+    </div>
+    <span class="page-meta">Jan – Apr 2026</span>
+  </a>
+
+  <!-- Additional reports will appear here -->
+
+</div>
+
+<div class="footer">
+  <span>Active Interest Media — Digital Revenue Operations</span>
+  <span>Jan – Apr 2026</span>
+</div>
+
+</body>
+</html>

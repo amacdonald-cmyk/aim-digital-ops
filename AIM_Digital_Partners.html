@@ -1,0 +1,445 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AIM — Digital Distribution Partners</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --text: #111;
+    --text-secondary: #555;
+    --text-muted: #999;
+    --border: #e0e0e0;
+    --border-light: #f0f0f0;
+    --bg: #fff;
+    --bg-subtle: #fafafa;
+    --green: #1a7a3c;
+    --green-bg: #edf7f1;
+    --blue: #1a4a8a;
+    --blue-bg: #edf2fa;
+    --orange: #8a4a10;
+    --orange-bg: #fdf3ea;
+    --purple: #5a1a8a;
+    --purple-bg: #f5edfb;
+    --teal: #0e6b6b;
+    --teal-bg: #edf6f6;
+  }
+
+  body {
+    font-family: 'Inter', -apple-system, sans-serif;
+    font-size: 13px;
+    line-height: 1.5;
+    color: var(--text);
+    background: var(--bg);
+    padding: 0 0 80px;
+  }
+
+  .top-bar {
+    border-bottom: 2px solid var(--text);
+    padding: 20px 48px;
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+  }
+
+  .site-title {
+    font-size: 13px;
+    font-weight: 600;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+  }
+
+  .site-meta {
+    font-size: 12px;
+    color: var(--text-muted);
+  }
+
+  .hero {
+    padding: 48px 48px 36px;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .hero h1 {
+    font-size: 28px;
+    font-weight: 600;
+    letter-spacing: -0.02em;
+    line-height: 1.2;
+    margin-bottom: 6px;
+  }
+
+  .hero-sub {
+    font-size: 13px;
+    color: var(--text-muted);
+  }
+
+  .stats-strip {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    border-bottom: 1px solid var(--border);
+  }
+
+  .stat-cell {
+    padding: 20px 48px;
+    border-right: 1px solid var(--border);
+  }
+  .stat-cell:last-child { border-right: none; }
+
+  .stat-num {
+    font-size: 24px;
+    font-weight: 600;
+    letter-spacing: -0.02em;
+    line-height: 1;
+    margin-bottom: 3px;
+  }
+
+  .stat-lbl {
+    font-size: 11px;
+    color: var(--text-muted);
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+  }
+
+  .filter-row {
+    padding: 14px 48px;
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    flex-wrap: wrap;
+    background: var(--bg-subtle);
+  }
+
+  .filter-lbl {
+    font-size: 11px;
+    color: var(--text-muted);
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    margin-right: 4px;
+  }
+
+  .filter-btn {
+    font-family: inherit;
+    font-size: 11px;
+    font-weight: 500;
+    padding: 4px 12px;
+    border: 1px solid var(--border);
+    background: var(--bg);
+    color: var(--text-secondary);
+    cursor: pointer;
+    border-radius: 3px;
+    transition: all 0.12s;
+    letter-spacing: 0.02em;
+  }
+
+  .filter-btn:hover {
+    border-color: var(--text);
+    color: var(--text);
+  }
+
+  .filter-btn.active {
+    background: var(--text);
+    border-color: var(--text);
+    color: #fff;
+  }
+
+  .table-wrap {
+    padding: 0 48px;
+  }
+
+  table {
+    width: 100%;
+    border-collapse: collapse;
+  }
+
+  thead tr {
+    border-bottom: 2px solid var(--text);
+  }
+
+  thead th {
+    padding: 14px 12px 10px;
+    text-align: left;
+    font-size: 10px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    color: var(--text-muted);
+    white-space: nowrap;
+  }
+
+  thead th:first-child { padding-left: 0; }
+  thead th:last-child { padding-right: 0; }
+
+  tbody tr {
+    border-bottom: 1px solid var(--border-light);
+    transition: background 0.1s;
+  }
+
+  tbody tr:hover { background: var(--bg-subtle); }
+  tbody tr.hidden { display: none; }
+
+  td {
+    padding: 16px 12px;
+    vertical-align: top;
+    font-size: 12.5px;
+  }
+
+  td:first-child { padding-left: 0; }
+  td:last-child { padding-right: 0; }
+
+  .partner-name {
+    font-weight: 600;
+    font-size: 13px;
+    color: var(--text);
+    white-space: nowrap;
+  }
+
+  .partner-type {
+    font-size: 11.5px;
+    color: var(--text-muted);
+    margin-top: 2px;
+  }
+
+  .serves-text {
+    color: var(--text-secondary);
+    line-height: 1.5;
+    max-width: 240px;
+  }
+
+  .payment-text {
+    color: var(--text);
+    line-height: 1.5;
+    max-width: 320px;
+  }
+
+  .tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px;
+  }
+
+  .tag {
+    font-size: 10px;
+    font-weight: 500;
+    padding: 2px 7px;
+    border-radius: 3px;
+    white-space: nowrap;
+    letter-spacing: 0.03em;
+  }
+
+  .tag-consumer      { background: var(--blue-bg);   color: var(--blue); }
+  .tag-institutional { background: var(--purple-bg); color: var(--purple); }
+  .tag-pool          { background: var(--orange-bg); color: var(--orange); }
+  .tag-transactional { background: var(--green-bg);  color: var(--green); }
+  .tag-international { background: var(--teal-bg);   color: var(--teal); }
+
+  .notes-section {
+    margin: 0 48px;
+    padding: 24px 0 0;
+    border-top: 1px solid var(--border);
+  }
+
+  .notes-label {
+    font-size: 10px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    color: var(--text-muted);
+    margin-bottom: 12px;
+  }
+
+  .note-item {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 8px;
+    font-size: 12px;
+    color: var(--text-secondary);
+    line-height: 1.55;
+  }
+
+  .note-bullet {
+    color: var(--text-muted);
+    flex-shrink: 0;
+  }
+
+  .note-item strong {
+    color: var(--text);
+    font-weight: 600;
+  }
+
+  .footer {
+    margin: 40px 48px 0;
+    padding-top: 18px;
+    border-top: 1px solid var(--border);
+    display: flex;
+    justify-content: space-between;
+    font-size: 11px;
+    color: var(--text-muted);
+  }
+
+  @media (max-width: 860px) {
+    .top-bar, .hero, .filter-row, .table-wrap, .notes-section, .footer { padding-left: 20px; padding-right: 20px; }
+    .stats-strip { grid-template-columns: repeat(2, 1fr); }
+    .stat-cell { padding: 16px 20px; }
+    .serves-text, .payment-text { max-width: 100%; }
+  }
+</style>
+</head>
+<body>
+
+<div class="top-bar">
+  <span class="site-title">Active Interest Media</span>
+  <span class="site-meta">Internal use only</span>
+</div>
+
+<div class="hero">
+  <h1>Digital Distribution Partners</h1>
+  <div class="hero-sub">Platform overview · Jan – Apr 2026 · All active digital channels</div>
+</div>
+
+<div class="stats-strip">
+  <div class="stat-cell"><div class="stat-num">11</div><div class="stat-lbl">Active partners</div></div>
+  <div class="stat-cell"><div class="stat-num">4</div><div class="stat-lbl">Pool-based models</div></div>
+  <div class="stat-cell"><div class="stat-num">2</div><div class="stat-lbl">Institutional / B2B</div></div>
+  <div class="stat-cell"><div class="stat-num">5</div><div class="stat-lbl">Transactional</div></div>
+</div>
+
+<div class="filter-row">
+  <span class="filter-lbl">Filter</span>
+  <button class="filter-btn active" data-filter="all">All</button>
+  <button class="filter-btn" data-filter="consumer">Consumer</button>
+  <button class="filter-btn" data-filter="institutional">Institutional</button>
+  <button class="filter-btn" data-filter="pool">Pool-based</button>
+  <button class="filter-btn" data-filter="transactional">Transactional</button>
+  <button class="filter-btn" data-filter="international">International</button>
+</div>
+
+<div class="table-wrap">
+  <table>
+    <thead>
+      <tr>
+        <th style="width:190px">Partner</th>
+        <th style="width:160px">Model</th>
+        <th style="width:240px">Serves</th>
+        <th>How AIM gets paid</th>
+      </tr>
+    </thead>
+    <tbody id="table-body">
+
+      <tr data-tags="consumer transactional">
+        <td><div class="partner-name">Apple (App Store)</div><div class="partner-type">Direct newsstand · iOS</div></td>
+        <td><div class="tags"><span class="tag tag-consumer">Consumer</span><span class="tag tag-transactional">Transactional</span></div></td>
+        <td><span class="serves-text">iOS consumers purchasing individual issues or subscriptions via AIM title apps</span></td>
+        <td><span class="payment-text">Per-transaction — net proceeds after ~30% platform fee (15% after year one for subscriptions); reported via App Store Connect</span></td>
+      </tr>
+
+      <tr data-tags="consumer pool">
+        <td><div class="partner-name">Apple News+</div><div class="partner-type">Bundled subscription</div></td>
+        <td><div class="tags"><span class="tag tag-consumer">Consumer</span><span class="tag tag-pool">Pool-based</span></div></td>
+        <td><span class="serves-text">Apple News+ subscribers (flat monthly fee to Apple)</span></td>
+        <td><span class="payment-text">Usage-based pool — share of subscriber revenue based on read volume vs. full News+ catalog; Zinio handles ANF conversion and upload</span></td>
+      </tr>
+
+      <tr data-tags="consumer transactional">
+        <td><div class="partner-name">Barnes &amp; Noble</div><div class="partner-type">Digital newsstand · Nook</div></td>
+        <td><div class="tags"><span class="tag tag-consumer">Consumer</span><span class="tag tag-transactional">Transactional</span></div></td>
+        <td><span class="serves-text">Nook device and app users</span></td>
+        <td><span class="payment-text">Per-issue and subscription sales</span></td>
+      </tr>
+
+      <tr data-tags="consumer transactional">
+        <td><div class="partner-name">Google Play</div><div class="partner-type">Digital newsstand · Android</div></td>
+        <td><div class="tags"><span class="tag tag-consumer">Consumer</span><span class="tag tag-transactional">Transactional</span></div></td>
+        <td><span class="serves-text">Android and web users</span></td>
+        <td><span class="payment-text">Per-issue and subscription sales</span></td>
+      </tr>
+
+      <tr data-tags="consumer transactional institutional">
+        <td><div class="partner-name">Zinio</div><div class="partner-type">Platform + library distribution</div></td>
+        <td><div class="tags"><span class="tag tag-consumer">Consumer</span><span class="tag tag-transactional">Transactional</span><span class="tag tag-institutional">Institutional</span></div></td>
+        <td><span class="serves-text">Direct consumers + public, corporate, and academic libraries</span></td>
+        <td><span class="payment-text">Newsstand sales, AYCR subscriptions, library licensing; also handles ANF conversion for Apple News+</span></td>
+      </tr>
+
+      <tr data-tags="consumer pool">
+        <td><div class="partner-name">Readly</div><div class="partner-type">All-you-can-read subscription</div></td>
+        <td><div class="tags"><span class="tag tag-consumer">Consumer</span><span class="tag tag-pool">Pool-based</span></div></td>
+        <td><span class="serves-text">Consumer subscribers in US and Europe</span></td>
+        <td><span class="payment-text">Usage-based royalty — share of subscriber pool based on read volume</span></td>
+      </tr>
+
+      <tr data-tags="consumer transactional pool international">
+        <td><div class="partner-name">Magzter / Magzter Gold</div><div class="partner-type">Newsstand + AYCR tier</div></td>
+        <td><div class="tags"><span class="tag tag-consumer">Consumer</span><span class="tag tag-pool">Pool-based</span><span class="tag tag-international">International</span></div></td>
+        <td><span class="serves-text">Global consumers; strong in South Asia and international markets</span></td>
+        <td><span class="payment-text">Per-issue sales (Magzter) + usage-based pool (Magzter Gold)</span></td>
+      </tr>
+
+      <tr data-tags="consumer pool institutional">
+        <td><div class="partner-name">PressReader</div><div class="partner-type">Hospitality + library focus</div></td>
+        <td><div class="tags"><span class="tag tag-consumer">Consumer</span><span class="tag tag-pool">Pool-based</span><span class="tag tag-institutional">Institutional</span></div></td>
+        <td><span class="serves-text">Hotel guests, library patrons, airline passengers</span></td>
+        <td><span class="payment-text">Quarterly royalty based on access and read volume</span></td>
+      </tr>
+
+      <tr data-tags="institutional">
+        <td><div class="partner-name">EBSCO</div><div class="partner-type">Academic / library aggregator</div></td>
+        <td><div class="tags"><span class="tag tag-institutional">Institutional</span></div></td>
+        <td><span class="serves-text">Universities, public libraries, K-12, corporate libraries</span></td>
+        <td><span class="payment-text">Licensing fees — AIM titles bundled into EBSCO database subscriptions</span></td>
+      </tr>
+
+      <tr data-tags="institutional">
+        <td><div class="partner-name">Cengage</div><div class="partner-type">Academic content aggregator</div></td>
+        <td><div class="tags"><span class="tag tag-institutional">Institutional</span></div></td>
+        <td><span class="serves-text">Higher education institutions</span></td>
+        <td><span class="payment-text">Licensing — appears tied to specific equine and niche titles</span></td>
+      </tr>
+
+      <tr data-tags="consumer international">
+        <td><div class="partner-name">Pasa La Pagina</div><div class="partner-type">Spanish-language distribution</div></td>
+        <td><div class="tags"><span class="tag tag-consumer">Consumer</span><span class="tag tag-international">International</span></div></td>
+        <td><span class="serves-text">Latin American consumers</span></td>
+        <td><span class="payment-text">Revenue share; exchange rate applied monthly</span></td>
+      </tr>
+
+    </tbody>
+  </table>
+</div>
+
+<div class="notes-section">
+  <div class="notes-label">Notes</div>
+  <div class="note-item"><span class="note-bullet">—</span><span><strong>EBSCO and Cengage</strong> are institutional / B2B — no direct consumer relationship. Revenue is licensing, not per-read.</span></div>
+  <div class="note-item"><span class="note-bullet">—</span><span><strong>Readly, PressReader, and Magzter Gold</strong> are pool-based models — AIM's share depends on relative read volume vs. the full catalog, making revenue more volatile and harder to predict.</span></div>
+  <div class="note-item"><span class="note-bullet">—</span><span><strong>Apple</strong> splits into two distinct revenue streams tracked separately in reporting: direct App Store sales and Apple News+ carry different economics and payment structures.</span></div>
+</div>
+
+<div class="footer">
+  <span>Active Interest Media — Digital Revenue Operations</span>
+  <span>Jan – Apr 2026</span>
+</div>
+
+<script>
+  const btns = document.querySelectorAll('.filter-btn');
+  const rows = document.querySelectorAll('#table-body tr');
+
+  btns.forEach(btn => {
+    btn.addEventListener('click', () => {
+      btns.forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      const filter = btn.dataset.filter;
+      rows.forEach(row => {
+        if (filter === 'all') {
+          row.classList.remove('hidden');
+        } else {
+          row.classList.toggle('hidden', !row.dataset.tags.includes(filter));
+        }
+      });
+    });
+  });
+</script>
+
+</body>
+</html>
