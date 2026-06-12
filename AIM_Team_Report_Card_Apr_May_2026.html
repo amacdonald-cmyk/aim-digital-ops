@@ -1,0 +1,525 @@
+<!DOCTYPE html>
+<!-- saved from url=(0069)file:///Users/amacdonald/Downloads/taunton_report_card_apr_may_3.html -->
+<html lang="en"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Active Interest Media — Team Report Card · Apr–May 2026</title>
+<script src="./chart.umd.js"></script>
+<style>
+  :root {
+    --ink:         #1A1A1A;
+    --ink-2:       #4A4A4A;
+    --ink-3:       #8A8A8A;
+    --rule:        #E4E2DC;
+    --surface:     #F7F6F2;
+    --white:       #FFFFFF;
+    --accent:      #1A5C9A;
+    --accent-lt:   #EAF2FB;
+    --green:       #0B6E4F;
+    --green-lt:    #E4F4ED;
+    --amber:       #8B4F00;
+    --amber-lt:    #FEF0DC;
+    --red:         #9B2222;
+    --red-lt:      #FDEAEA;
+    --blue-tag:    #0C447C;
+    --blue-tag-lt: #E6F1FB;
+    --font-head:   'Georgia', 'Times New Roman', serif;
+    --font-body:   -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif;
+    --font-mono:   'SF Mono', 'Fira Code', 'Consolas', monospace;
+  }
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: var(--font-body); background: var(--surface); color: var(--ink); -webkit-font-smoothing: antialiased; }
+  .page { max-width: 960px; margin: 0 auto; padding: 48px 32px 80px; }
+
+  .masthead { border-top: 3px solid var(--ink); padding-top: 20px; display: flex; align-items: flex-start; justify-content: space-between; margin-bottom: 40px; gap: 24px; flex-wrap: wrap; }
+  .eyebrow { font-size: 11px; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; color: var(--ink-3); margin-bottom: 8px; }
+  h1 { font-family: var(--font-head); font-size: 32px; font-weight: 400; line-height: 1.15; color: var(--ink); }
+  h1 span { color: var(--accent); }
+  .masthead-meta { text-align: right; font-size: 12px; color: var(--ink-3); line-height: 1.7; }
+  .masthead-meta strong { color: var(--ink-2); display: block; font-size: 13px; }
+
+  .banner { background: var(--accent-lt); border-left: 3px solid var(--accent); border-radius: 0 6px 6px 0; padding: 14px 18px; font-size: 13px; color: var(--blue-tag); margin-bottom: 36px; line-height: 1.5; }
+  .banner strong { font-weight: 600; }
+
+  .section { margin-bottom: 44px; }
+  .section-head { display: flex; align-items: baseline; gap: 14px; border-bottom: 1px solid var(--rule); padding-bottom: 8px; margin-bottom: 18px; }
+  .section-head h2 { font-size: 11px; font-weight: 700; letter-spacing: 0.09em; text-transform: uppercase; color: var(--ink-3); }
+
+  .metric-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(130px, 1fr)); gap: 10px; }
+  .metric { background: var(--white); border: 1px solid var(--rule); border-radius: 8px; padding: 16px 16px 14px; }
+  .metric-label { font-size: 11px; color: var(--ink-3); margin-bottom: 6px; }
+  .metric-value { font-family: var(--font-head); font-size: 28px; font-weight: 400; line-height: 1; color: var(--ink); }
+  .metric-value.good { color: var(--green); }
+  .metric-value.warn { color: var(--amber); }
+  .metric-value.bad  { color: var(--red); }
+  .metric-sub { font-size: 11px; color: var(--ink-3); margin-top: 4px; }
+
+  .chart-box { background: var(--white); border: 1px solid var(--rule); border-radius: 8px; padding: 20px 24px; }
+  .chart-legend { display: flex; flex-wrap: wrap; gap: 16px; font-size: 12px; color: var(--ink-2); margin-bottom: 14px; }
+  .chart-legend span { display: flex; align-items: center; gap: 6px; }
+  .leg-dot { width: 10px; height: 10px; border-radius: 2px; flex-shrink: 0; }
+
+  .sub-note { font-size: 12px; color: var(--ink-3); margin: -8px 0 14px; }
+  .blocked-card { background: var(--white); border: 1px solid var(--rule); border-radius: 8px; padding: 14px 18px; margin-bottom: 8px; display: grid; grid-template-columns: 80px 1fr auto; align-items: start; gap: 0 12px; }
+  .blocked-key { font-family: var(--font-mono); font-size: 11px; color: var(--ink-3); padding-top: 2px; }
+  .blocked-title { font-size: 14px; font-weight: 600; color: var(--ink); margin-bottom: 4px; }
+  .blocked-reason { font-size: 12px; color: var(--ink-2); line-height: 1.5; }
+  .blocked-type-tag { display: inline-block; font-size: 10px; font-weight: 600; letter-spacing: 0.05em; text-transform: uppercase; background: var(--blue-tag-lt); color: var(--blue-tag); border-radius: 4px; padding: 2px 7px; margin-right: 6px; vertical-align: middle; }
+  .blocked-age { font-family: var(--font-mono); font-size: 12px; font-weight: 600; color: var(--red); white-space: nowrap; padding-top: 2px; }
+
+  .assignee-wrap { background: var(--white); border: 1px solid var(--rule); border-radius: 8px; overflow: hidden; }
+  table.at { width: 100%; border-collapse: collapse; font-size: 13px; }
+  table.at thead th { font-size: 10px; font-weight: 700; letter-spacing: 0.07em; text-transform: uppercase; color: var(--ink-3); text-align: left; padding: 10px 14px; background: var(--surface); border-bottom: 1px solid var(--rule); }
+  table.at thead th.r { text-align: right; }
+  table.at tbody td { padding: 10px 14px; border-bottom: 1px solid var(--rule); color: var(--ink); vertical-align: middle; }
+  table.at tbody tr:last-child td { border-bottom: none; }
+  table.at tbody td.r { text-align: right; color: var(--ink-2); }
+  .assignee-name { font-weight: 500; }
+  .note-small { display: block; font-size: 10px; color: var(--ink-3); font-weight: 400; margin-top: 1px; }
+  .pill { display: inline-block; font-size: 11px; font-weight: 600; padding: 2px 8px; border-radius: 20px; }
+  .pill-done { background: var(--green-lt); color: var(--green); }
+  .pill-open { background: var(--amber-lt); color: var(--amber); }
+  .bar-bg { background: var(--surface); border-radius: 3px; height: 5px; min-width: 60px; }
+  .bar-fill { height: 5px; border-radius: 3px; background: var(--green); }
+  .bar-fill.slow { background: var(--amber); }
+  .bar-fill.vslow { background: var(--red); }
+
+  .open-list { background: var(--white); border: 1px solid var(--rule); border-radius: 8px; overflow: hidden; }
+  .open-row { display: grid; grid-template-columns: 80px 1fr 130px 80px 56px; align-items: center; padding: 10px 14px; border-bottom: 1px solid var(--rule); gap: 8px; font-size: 13px; }
+  .open-row:last-child { border-bottom: none; }
+  .open-key { font-family: var(--font-mono); font-size: 11px; color: var(--ink-3); }
+  .open-summary { color: var(--ink); }
+  .open-assignee { font-size: 12px; color: var(--ink-2); }
+  .status-tag { display: inline-block; font-size: 10px; font-weight: 600; padding: 2px 7px; border-radius: 4px; letter-spacing: 0.03em; }
+  .st-todo     { background: #F1EFE8; color: #555; }
+  .st-progress { background: var(--amber-lt); color: var(--amber); }
+  .st-review   { background: var(--blue-tag-lt); color: var(--blue-tag); }
+  .st-hold     { background: #F1EFE8; color: #555; }
+  .open-age { font-family: var(--font-mono); font-size: 12px; font-weight: 600; text-align: right; }
+  .open-age.old { color: var(--red); }
+  .open-age.mid { color: var(--amber); }
+
+  .bug-list { background: var(--white); border: 1px solid var(--rule); border-radius: 8px; overflow: hidden; }
+  .bug-row { display: grid; grid-template-columns: 80px 1fr 140px 56px; align-items: center; padding: 10px 14px; border-bottom: 1px solid var(--rule); gap: 8px; font-size: 13px; }
+  .bug-row:last-child { border-bottom: none; }
+  .bug-key { font-family: var(--font-mono); font-size: 11px; color: var(--ink-3); }
+  .bug-summary { color: var(--ink); }
+  .bug-assignee { font-size: 12px; color: var(--ink-2); }
+  .bug-age { font-family: var(--font-mono); font-size: 12px; font-weight: 600; text-align: right; }
+  .bug-age.old { color: var(--red); }
+  .bug-age.mid { color: var(--amber); }
+  .bug-age.ok  { color: var(--green); }
+
+  .footer { margin-top: 56px; border-top: 1px solid var(--rule); padding-top: 16px; font-size: 11px; color: var(--ink-3); line-height: 1.7; }
+
+  a.jira-link { color: var(--accent); text-decoration: none; }
+  a.jira-link:hover { text-decoration: underline; }
+
+  @media print {
+    body { background: #fff; }
+    .page { padding: 24px 24px 48px; }
+    .metric, .chart-box, .blocked-card, .assignee-wrap, .bug-list, .open-list { border: 1px solid #ccc !important; }
+  }
+  @media (max-width: 640px) {
+    h1 { font-size: 24px; }
+    .masthead { flex-direction: column; }
+    .masthead-meta { text-align: left; }
+    .blocked-card { grid-template-columns: 1fr; }
+    .blocked-key { display: none; }
+    .open-row { grid-template-columns: 1fr auto; }
+    .open-key, .open-assignee { display: none; }
+    .bug-row { grid-template-columns: 1fr auto; }
+    .bug-key, .bug-assignee { display: none; }
+  }
+</style>
+</head>
+<body>
+<div class="page">
+
+  <div class="masthead">
+    <div class="masthead-left">
+      <p class="eyebrow">Active Interest Media · Digital Product Team</p>
+      <h1>Team Report Card<br><span>Apr – May 2026</span></h1>
+    </div>
+    <div class="masthead-meta">
+      <strong>38 tickets · 2 months</strong>
+      Source: Jira export<br>
+      Generated June 2026
+    </div>
+  </div>
+
+  <div class="banner">
+    <strong>Note on throughput:</strong> 1 ticket is externally blocked (CloudFront consent cookie — pending cross-site architecture decision). Excluded from team closure rate.
+    Team-controlled closure rate: <strong>59%</strong> (22 of 37 eligible tickets). 16 items remain open or in progress.
+  </div>
+
+  <!-- metrics -->
+  <div class="section">
+    <div class="section-head"><h2>Headline metrics</h2></div>
+    <div class="metric-grid">
+      <div class="metric">
+        <div class="metric-label">Tickets created</div>
+        <div class="metric-value">38</div>
+        <div class="metric-sub">Apr – May 2026</div>
+      </div>
+      <div class="metric">
+        <div class="metric-label">Closed / done</div>
+        <div class="metric-value good">22</div>
+        <div class="metric-sub">59% closure rate</div>
+      </div>
+      <div class="metric">
+        <div class="metric-label">Still open</div>
+        <div class="metric-value warn">16</div>
+        <div class="metric-sub">incl. 4 in progress</div>
+      </div>
+      <div class="metric">
+        <div class="metric-label">Avg resolution</div>
+        <div class="metric-value good">13d</div>
+        <div class="metric-sub">median 14d</div>
+      </div>
+      <div class="metric">
+        <div class="metric-label">Avg first response</div>
+        <div class="metric-value warn">8d</div>
+        <div class="metric-sub">23 tickets tracked</div>
+      </div>
+      <div class="metric">
+        <div class="metric-label">Open bugs</div>
+        <div class="metric-value bad">4</div>
+        <div class="metric-sub">of 10 bugs created</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- work type chart -->
+  <div class="section">
+    <div class="section-head"><h2>Status by work type</h2></div>
+    <div class="chart-box">
+      <div class="chart-legend">
+        <span><span class="leg-dot" style="background:#0B6E4F"></span>Done</span>
+        <span><span class="leg-dot" style="background:#E07B10"></span>Open / in progress</span>
+      </div>
+      <div style="position:relative;height:240px">
+        <canvas id="wtChart" width="1692" height="480" style="display: block; box-sizing: border-box; height: 240px; width: 846px;"></canvas>
+      </div>
+    </div>
+  </div>
+
+  <!-- externally blocked -->
+  <div class="section">
+    <div class="section-head"><h2>Externally blocked</h2></div>
+    <p class="sub-note">Dev work scoped and ready. Age reflects time waiting on external resolution.</p>
+    <div class="blocked-card">
+      <span class="blocked-key"><a class="jira-link" href="https://taunton.atlassian.net/browse/PROD-34" target="_blank" rel="noopener">PROD-34</a></span>
+      <div>
+        <div class="blocked-title">CloudFront Consent Cookie</div>
+        <div class="blocked-reason"><span class="blocked-type-tag">Scope dependency</span>Awaiting cross-site consent architecture decision. Implementation is straightforward once the approach is confirmed.</div>
+      </div>
+      <span class="blocked-age">59d waiting</span>
+    </div>
+  </div>
+
+  <!-- assignee table -->
+  <div class="section">
+    <div class="section-head"><h2>Per-assignee scorecard</h2></div>
+    <div class="assignee-wrap">
+      <table class="at">
+        <thead>
+          <tr>
+            <th>Assignee</th>
+            <th class="r">Total</th>
+            <th class="r">Done</th>
+            <th class="r">Open</th>
+            <th class="r">Bugs</th>
+            <th class="r">Avg resolve</th>
+            <th style="padding-left:16px">Throughput</th>
+          </tr>
+        </thead>
+        <tbody id="assignee-body"><tr>
+    <td><a class="jira-link assignee-name" href="https://taunton.atlassian.net/issues/?jql=project%20%3D%20PROD%20AND%20assignee%20%3D%20%22557058%3Ada394aa5-8b68-476f-8eaa-80a219e0c4f0%22%20ORDER%20BY%20created%20DESC" target="_blank" rel="noopener">Erika Ericson</a></td>
+    <td class="r">11</td>
+    <td class="r"><span class="pill pill-done">5</span></td>
+    <td class="r"><span class="pill pill-open">6</span></td>
+    <td class="r">3</td>
+    <td class="r">15d</td>
+    <td style="padding-left:16px;min-width:90px"><div class="bar-bg"><div class="bar-fill slow" style="width:100%"></div></div></td>
+  </tr><tr>
+    <td><a class="jira-link assignee-name" href="https://taunton.atlassian.net/issues/?jql=project%20%3D%20PROD%20AND%20assignee%20%3D%20%22712020%3Ad1bb1a5a-30c7-4a83-ab8f-7f7c72117d87%22%20ORDER%20BY%20created%20DESC" target="_blank" rel="noopener">Tony Klodd</a><span class="note-small">1 ext. blocked excl.</span></td>
+    <td class="r">6</td>
+    <td class="r"><span class="pill pill-done">5</span></td>
+    <td class="r"><span class="pill pill-open">1</span></td>
+    <td class="r">1</td>
+    <td class="r">5d</td>
+    <td style="padding-left:16px;min-width:90px"><div class="bar-bg"><div class="bar-fill" style="width:100%"></div></div></td>
+  </tr><tr>
+    <td><span class="assignee-name">Unassigned</span></td>
+    <td class="r">5</td>
+    <td class="r"><span class="pill pill-done">1</span></td>
+    <td class="r"><span class="pill pill-open">4</span></td>
+    <td class="r">1</td>
+    <td class="r">2d</td>
+    <td style="padding-left:16px;min-width:90px"><div class="bar-bg"><div class="bar-fill" style="width:20%"></div></div></td>
+  </tr><tr>
+    <td><a class="jira-link assignee-name" href="https://taunton.atlassian.net/issues/?jql=project%20%3D%20PROD%20AND%20assignee%20%3D%20%225e986e853a8b910c085e4be0%22%20ORDER%20BY%20created%20DESC" target="_blank" rel="noopener">Jesse Woellhof</a></td>
+    <td class="r">4</td>
+    <td class="r"><span class="pill pill-done">3</span></td>
+    <td class="r"><span class="pill pill-open">1</span></td>
+    <td class="r">2</td>
+    <td class="r">19d</td>
+    <td style="padding-left:16px;min-width:90px"><div class="bar-bg"><div class="bar-fill slow" style="width:60%"></div></div></td>
+  </tr><tr>
+    <td><a class="jira-link assignee-name" href="https://taunton.atlassian.net/issues/?jql=project%20%3D%20PROD%20AND%20assignee%20%3D%20%22557058%3Ae9661ffe-8e91-4e9b-b52a-b5fb9547ae88%22%20ORDER%20BY%20created%20DESC" target="_blank" rel="noopener">Rob Flaherty</a></td>
+    <td class="r">3</td>
+    <td class="r"><span class="pill pill-done">2</span></td>
+    <td class="r"><span class="pill pill-open">1</span></td>
+    <td class="r">2</td>
+    <td class="r">8d</td>
+    <td style="padding-left:16px;min-width:90px"><div class="bar-bg"><div class="bar-fill" style="width:40%"></div></div></td>
+  </tr><tr>
+    <td><a class="jira-link assignee-name" href="https://taunton.atlassian.net/issues/?jql=project%20%3D%20PROD%20AND%20assignee%20%3D%20%22557058%3A2d9be4db-005a-46f2-beca-dc196cfb0d9f%22%20ORDER%20BY%20created%20DESC" target="_blank" rel="noopener">Ashley MacDonald</a></td>
+    <td class="r">2</td>
+    <td class="r"><span class="pill pill-done">0</span></td>
+    <td class="r"><span class="pill pill-open">2</span></td>
+    <td class="r">—</td>
+    <td class="r">—</td>
+    <td style="padding-left:16px;min-width:90px"><div class="bar-bg"><div class="bar-fill" style="width:0%"></div></div></td>
+  </tr><tr>
+    <td><a class="jira-link assignee-name" href="https://taunton.atlassian.net/issues/?jql=project%20%3D%20PROD%20AND%20assignee%20%3D%20%22557058%3Af6052d5e-fe0b-4795-a7b9-08b336864ac3%22%20ORDER%20BY%20created%20DESC" target="_blank" rel="noopener">Matthew Ulland</a></td>
+    <td class="r">2</td>
+    <td class="r"><span class="pill pill-done">2</span></td>
+    <td class="r">—</td>
+    <td class="r">—</td>
+    <td class="r">24d</td>
+    <td style="padding-left:16px;min-width:90px"><div class="bar-bg"><div class="bar-fill slow" style="width:40%"></div></div></td>
+  </tr><tr>
+    <td><a class="jira-link assignee-name" href="https://taunton.atlassian.net/issues/?jql=project%20%3D%20PROD%20AND%20assignee%20%3D%20%22557058%3A3d9ccb19-e7c0-44f3-8bbf-1408eb194894%22%20ORDER%20BY%20created%20DESC" target="_blank" rel="noopener">Michael Hendrick</a></td>
+    <td class="r">2</td>
+    <td class="r"><span class="pill pill-done">1</span></td>
+    <td class="r"><span class="pill pill-open">1</span></td>
+    <td class="r">1</td>
+    <td class="r">23d</td>
+    <td style="padding-left:16px;min-width:90px"><div class="bar-bg"><div class="bar-fill slow" style="width:20%"></div></div></td>
+  </tr><tr>
+    <td><a class="jira-link assignee-name" href="https://taunton.atlassian.net/issues/?jql=project%20%3D%20PROD%20AND%20assignee%20%3D%20%22712020%3A7d11e01c-6b90-4687-9b50-75c082410eab%22%20ORDER%20BY%20created%20DESC" target="_blank" rel="noopener">Andrew Suckow</a></td>
+    <td class="r">1</td>
+    <td class="r"><span class="pill pill-done">1</span></td>
+    <td class="r">—</td>
+    <td class="r">—</td>
+    <td class="r">26d</td>
+    <td style="padding-left:16px;min-width:90px"><div class="bar-bg"><div class="bar-fill vslow" style="width:20%"></div></div></td>
+  </tr><tr>
+    <td><a class="jira-link assignee-name" href="https://taunton.atlassian.net/issues/?jql=project%20%3D%20PROD%20AND%20assignee%20%3D%20%22712020%3A7e939811-39cf-4bb8-b6d5-39041c60c7f8%22%20ORDER%20BY%20created%20DESC" target="_blank" rel="noopener">Shana Mortenson</a></td>
+    <td class="r">1</td>
+    <td class="r"><span class="pill pill-done">1</span></td>
+    <td class="r">—</td>
+    <td class="r">—</td>
+    <td class="r">8d</td>
+    <td style="padding-left:16px;min-width:90px"><div class="bar-bg"><div class="bar-fill" style="width:20%"></div></div></td>
+  </tr><tr>
+    <td><a class="jira-link assignee-name" href="https://taunton.atlassian.net/issues/?jql=project%20%3D%20PROD%20AND%20assignee%20%3D%20%22557058%3A82d98c45-e791-4d3f-96cc-e580164f7c68%22%20ORDER%20BY%20created%20DESC" target="_blank" rel="noopener">Erin Nikitchyuk</a></td>
+    <td class="r">1</td>
+    <td class="r"><span class="pill pill-done">1</span></td>
+    <td class="r">—</td>
+    <td class="r">—</td>
+    <td class="r">14d</td>
+    <td style="padding-left:16px;min-width:90px"><div class="bar-bg"><div class="bar-fill" style="width:20%"></div></div></td>
+  </tr></tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- open tickets -->
+  <div class="section">
+    <div class="section-head"><h2>Open items from Apr–May</h2></div>
+    <div class="open-list" id="open-list"><div class="open-row">
+    <a class="open-key jira-link" href="https://taunton.atlassian.net/browse/PROD-52" target="_blank" rel="noopener">PROD-52</a>
+    <span class="open-summary">FWW GTM/GTAG ads firing in Omeda forms</span>
+    <a class="open-assignee jira-link" href="https://taunton.atlassian.net/issues/?jql=project%20%3D%20PROD%20AND%20assignee%20%3D%20%22557058%3Ada394aa5-8b68-476f-8eaa-80a219e0c4f0%22%20ORDER%20BY%20created%20DESC" target="_blank" rel="noopener">Erika Ericson</a>
+    <span><span class="status-tag st-todo">To Do</span></span>
+    <span class="open-age mid">31d</span>
+  </div><div class="open-row">
+    <a class="open-key jira-link" href="https://taunton.atlassian.net/browse/PROD-55" target="_blank" rel="noopener">PROD-55</a>
+    <span class="open-summary">New offer landing page mobile mock</span>
+    <a class="open-assignee jira-link" href="https://taunton.atlassian.net/issues/?jql=project%20%3D%20PROD%20AND%20assignee%20%3D%20%22557058%3Ada394aa5-8b68-476f-8eaa-80a219e0c4f0%22%20ORDER%20BY%20created%20DESC" target="_blank" rel="noopener">Erika Ericson</a>
+    <span><span class="status-tag st-review">Ready for Review</span></span>
+    <span class="open-age mid">29d</span>
+  </div><div class="open-row">
+    <a class="open-key jira-link" href="https://taunton.atlassian.net/browse/PROD-57" target="_blank" rel="noopener">PROD-57</a>
+    <span class="open-summary">Sponsored posts missing rel="sponsored"</span>
+    <a class="open-assignee jira-link" href="https://taunton.atlassian.net/issues/?jql=project%20%3D%20PROD%20AND%20assignee%20%3D%20%22557058%3Ae9661ffe-8e91-4e9b-b52a-b5fb9547ae88%22%20ORDER%20BY%20created%20DESC" target="_blank" rel="noopener">Rob Flaherty</a>
+    <span><span class="status-tag st-progress">In Progress</span></span>
+    <span class="open-age mid">29d</span>
+  </div><div class="open-row">
+    <a class="open-key jira-link" href="https://taunton.atlassian.net/browse/PROD-59" target="_blank" rel="noopener">PROD-59</a>
+    <span class="open-summary">Unable to update member profile on FHB</span>
+    <a class="open-assignee jira-link" href="https://taunton.atlassian.net/issues/?jql=project%20%3D%20PROD%20AND%20assignee%20%3D%20%22557058%3A2d9be4db-005a-46f2-beca-dc196cfb0d9f%22%20ORDER%20BY%20created%20DESC" target="_blank" rel="noopener">Ashley MacDonald</a>
+    <span><span class="status-tag st-progress">In Progress</span></span>
+    <span class="open-age mid">27d</span>
+  </div><div class="open-row">
+    <a class="open-key jira-link" href="https://taunton.atlassian.net/browse/PROD-64" target="_blank" rel="noopener">PROD-64</a>
+    <span class="open-summary">Add hard gate option to Fine Gardening</span>
+    <a class="open-assignee jira-link" href="https://taunton.atlassian.net/issues/?jql=project%20%3D%20PROD%20AND%20assignee%20%3D%20%22557058%3Ada394aa5-8b68-476f-8eaa-80a219e0c4f0%22%20ORDER%20BY%20created%20DESC" target="_blank" rel="noopener">Erika Ericson</a>
+    <span><span class="status-tag st-review">Ready for Review</span></span>
+    <span class="open-age mid">15d</span>
+  </div></div>
+  </div>
+
+  <!-- open bugs -->
+  <div class="section">
+    <div class="section-head"><h2>Open bug backlog (from Apr–May)</h2></div>
+    <div class="bug-list" id="bug-list"><div class="bug-row">
+    <a class="bug-key jira-link" href="https://taunton.atlassian.net/browse/PROD-52" target="_blank" rel="noopener">PROD-52</a>
+    <span class="bug-summary">FWW GTM/GTAG ads firing in Omeda forms</span>
+    <a class="bug-assignee jira-link" href="https://taunton.atlassian.net/issues/?jql=project%20%3D%20PROD%20AND%20assignee%20%3D%20%22557058%3Ada394aa5-8b68-476f-8eaa-80a219e0c4f0%22%20ORDER%20BY%20created%20DESC" target="_blank" rel="noopener">Erika Ericson</a>
+    <span class="bug-age mid">31d</span>
+  </div></div>
+  </div>
+
+  <div class="footer">
+    Data source: Jira XML export · Active Interest Media · June 2026<br>
+    Scope: tickets with created date in April or May 2026 only (38 of 73 total). Resolution time = created → last-updated on Done tickets.
+  </div>
+
+</div>
+
+<script>
+const TC = '#8A8A8A', GC = 'rgba(0,0,0,0.07)';
+
+const wtLabels = ['Bug','Advertising','Marketing','Feature','Content','Not set','Maintenance / Cleanup','Support / Request'];
+const wtChart = new Chart(document.getElementById('wtChart'), {
+  type: 'bar',
+  data: {
+    labels: wtLabels,
+    datasets: [
+      { label: 'Done', data: [6, 5, 5, 3, 3, 2, 1, 1], backgroundColor: '#0B6E4F', borderRadius: 2 },
+      { label: 'Open', data: [4, 1, 1, 1, 1, 2, 1, 0], backgroundColor: '#E07B10', borderRadius: 2 },
+    ]
+  },
+  options: {
+    indexAxis: 'y', responsive: true, maintainAspectRatio: false,
+    plugins: {
+      legend: { display: false },
+      tooltip: { callbacks: { footer: () => 'Click to filter in Jira' } }
+    },
+    scales: {
+      x: { stacked: true, ticks: { color: TC, font: { size: 11 } }, grid: { color: GC }, border: { display: false } },
+      y: { stacked: true, ticks: { color: TC, font: { size: 12 } }, grid: { display: false }, border: { display: false } }
+    },
+    onClick: (e, elements) => {
+      if (!elements.length) return;
+      const wt = wtLabels[elements[0].index];
+      const jql = `project = PROD AND cf[11640] = "${wt}" ORDER BY created DESC`;
+      window.open(`https://taunton.atlassian.net/issues/?jql=${encodeURIComponent(jql)}`, '_blank');
+    },
+    onHover: (e, elements) => {
+      e.native.target.style.cursor = elements.length ? 'pointer' : 'default';
+    }
+  }
+});
+
+/* ── Jira helpers ─────────────────────────────── */
+const JIRA = 'https://taunton.atlassian.net';
+const PROJECT = 'PROD';
+const WT_FIELD = 'customfield_11640';
+
+const ACCOUNT_IDS = {
+  'Erika Ericson':    '557058:da394aa5-8b68-476f-8eaa-80a219e0c4f0',
+  'Tony Klodd':       '712020:d1bb1a5a-30c7-4a83-ab8f-7f7c72117d87',
+  'Jesse Woellhof':   '5e986e853a8b910c085e4be0',
+  'Rob Flaherty':     '557058:e9661ffe-8e91-4e9b-b52a-b5fb9547ae88',
+  'Ashley MacDonald': '557058:2d9be4db-005a-46f2-beca-dc196cfb0d9f',
+  'Matthew Ulland':   '557058:f6052d5e-fe0b-4795-a7b9-08b336864ac3',
+  'Michael Hendrick': '557058:3d9ccb19-e7c0-44f3-8bbf-1408eb194894',
+  'Andrew Suckow':    '712020:7d11e01c-6b90-4687-9b50-75c082410eab',
+  'Shana Mortenson':  '712020:7e939811-39cf-4bb8-b6d5-39041c60c7f8',
+  'Erin Nikitchyuk':  '557058:82d98c45-e791-4d3f-96cc-e580164f7c68',
+};
+
+// Direct ticket link
+const ticketUrl = key => `${JIRA}/browse/${key}`;
+
+// Assignee-filtered board/list view (JQL)
+const assigneeUrl = name => {
+  const id = ACCOUNT_IDS[name];
+  if (!id) return `${JIRA}/jira/software/projects/${PROJECT}/boards`;
+  const jql = `project = ${PROJECT} AND assignee = "${id}" ORDER BY created DESC`;
+  return `${JIRA}/issues/?jql=${encodeURIComponent(jql)}`;
+};
+
+// Work type-filtered view (JQL)
+const workTypeUrl = wt => {
+  const jql = `project = ${PROJECT} AND cf[${WT_FIELD.replace('customfield_','')}] = "${wt}" ORDER BY created DESC`;
+  return `${JIRA}/issues/?jql=${encodeURIComponent(jql)}`;
+};
+
+/* ── assignee table ───────────────────────────── */
+const assignees = [
+  { name: 'Erika Ericson',    total: 11, done: 5, open: 6, bugs: 3, avg: 15 },
+  { name: 'Tony Klodd',       total:  6, done: 5, open: 1, bugs: 1, avg:  5, note: '1 ext. blocked excl.' },
+  { name: 'Unassigned',       total:  5, done: 1, open: 4, bugs: 1, avg:  2 },
+  { name: 'Jesse Woellhof',   total:  4, done: 3, open: 1, bugs: 2, avg: 19 },
+  { name: 'Rob Flaherty',     total:  3, done: 2, open: 1, bugs: 2, avg:  8 },
+  { name: 'Ashley MacDonald', total:  2, done: 0, open: 2, bugs: 0, avg: null },
+  { name: 'Matthew Ulland',   total:  2, done: 2, open: 0, bugs: 0, avg: 24 },
+  { name: 'Michael Hendrick', total:  2, done: 1, open: 1, bugs: 1, avg: 23 },
+  { name: 'Andrew Suckow',    total:  1, done: 1, open: 0, bugs: 0, avg: 26 },
+  { name: 'Shana Mortenson',  total:  1, done: 1, open: 0, bugs: 0, avg:  8 },
+  { name: 'Erin Nikitchyuk',  total:  1, done: 1, open: 0, bugs: 0, avg: 14 },
+];
+const maxDone = Math.max(...assignees.map(a => a.done));
+const tbody = document.getElementById('assignee-body');
+assignees.forEach(a => {
+  const barClass = !a.avg ? 'bar-fill' : a.avg <= 14 ? 'bar-fill' : a.avg <= 25 ? 'bar-fill slow' : 'bar-fill vslow';
+  const barW = Math.round((a.done / maxDone) * 100);
+  const nameCell = ACCOUNT_IDS[a.name]
+    ? `<a class="jira-link assignee-name" href="${assigneeUrl(a.name)}" target="_blank" rel="noopener">${a.name}</a>`
+    : `<span class="assignee-name">${a.name}</span>`;
+  tbody.innerHTML += `<tr>
+    <td>${nameCell}${a.note ? `<span class="note-small">${a.note}</span>` : ''}</td>
+    <td class="r">${a.total}</td>
+    <td class="r"><span class="pill pill-done">${a.done}</span></td>
+    <td class="r">${a.open > 0 ? `<span class="pill pill-open">${a.open}</span>` : '—'}</td>
+    <td class="r">${a.bugs > 0 ? a.bugs : '—'}</td>
+    <td class="r">${a.avg != null ? a.avg + 'd' : '—'}</td>
+    <td style="padding-left:16px;min-width:90px"><div class="bar-bg"><div class="${barClass}" style="width:${barW}%"></div></div></td>
+  </tr>`;
+});
+
+/* ── open items ───────────────────────────────── */
+const openItems = [
+  { key: 'PROD-52', summary: 'FWW GTM/GTAG ads firing in Omeda forms',  assignee: 'Erika Ericson',    status: 'To Do',            age: 31, wt: 'Bug' },
+  { key: 'PROD-55', summary: 'New offer landing page mobile mock',       assignee: 'Erika Ericson',    status: 'Ready for Review', age: 29, wt: 'Marketing' },
+  { key: 'PROD-57', summary: 'Sponsored posts missing rel="sponsored"',  assignee: 'Rob Flaherty',     status: 'In Progress',      age: 29, wt: 'Bug' },
+  { key: 'PROD-59', summary: 'Unable to update member profile on FHB',   assignee: 'Ashley MacDonald', status: 'In Progress',      age: 27, wt: 'Support / Request' },
+  { key: 'PROD-64', summary: 'Add hard gate option to Fine Gardening',   assignee: 'Erika Ericson',    status: 'Ready for Review', age: 15, wt: 'Feature' },
+];
+const statusClass = { 'To Do': 'st-todo', 'In Progress': 'st-progress', 'Ready for Review': 'st-review', 'On Hold': 'st-hold' };
+const openDiv = document.getElementById('open-list');
+openItems.forEach(t => {
+  const ageClass = t.age >= 50 ? 'open-age old' : 'open-age mid';
+  openDiv.innerHTML += `<div class="open-row">
+    <a class="open-key jira-link" href="${ticketUrl(t.key)}" target="_blank" rel="noopener">${t.key}</a>
+    <span class="open-summary">${t.summary}</span>
+    <a class="open-assignee jira-link" href="${assigneeUrl(t.assignee)}" target="_blank" rel="noopener">${t.assignee}</a>
+    <span><span class="status-tag ${statusClass[t.status] || 'st-todo'}">${t.status}</span></span>
+    <span class="${ageClass}">${t.age}d</span>
+  </div>`;
+});
+
+/* ── bug list ──────────────────────────────────── */
+const bugs = [
+  { key: 'PROD-52', summary: 'FWW GTM/GTAG ads firing in Omeda forms', assignee: 'Erika Ericson', age: 31 },
+];
+const bugDiv = document.getElementById('bug-list');
+bugs.forEach(b => {
+  const ageClass = b.age >= 50 ? 'bug-age old' : 'bug-age mid';
+  bugDiv.innerHTML += `<div class="bug-row">
+    <a class="bug-key jira-link" href="${ticketUrl(b.key)}" target="_blank" rel="noopener">${b.key}</a>
+    <span class="bug-summary">${b.summary}</span>
+    <a class="bug-assignee jira-link" href="${assigneeUrl(b.assignee)}" target="_blank" rel="noopener">${b.assignee}</a>
+    <span class="${ageClass}">${b.age}d</span>
+  </div>`;
+});
+</script>
+
+
+</body></html>
